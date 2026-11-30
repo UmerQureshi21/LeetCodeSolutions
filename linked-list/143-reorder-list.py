@@ -71,7 +71,7 @@ class Solution:
             rev = temp
             temp = next
         # rev is now the starting of the reversed half, now merge these two
-        
+                
         dummy = ListNode()
         curr = dummy
         normal = head
@@ -101,6 +101,40 @@ class Solution:
                 curr = curr.next
             head = dummy.next        
         return head
+    
+    
+    def optimal(self, head: ListNode | None) -> None:
+        """
+        Do not return anything, modify head in-place instead.
+        """
+        slow = head
+        fast = head.next
+
+        while fast and fast.next: # find middle
+            slow = slow.next
+            fast = fast.next.next
+        
+        second = slow.next
+        slow.next = None
+        prev = None
+
+        while second: # reverse second half
+            temp = second.next
+            second.next = prev
+            prev = second
+            second = temp
+        
+        # merge two halves
+        first = head
+        second = prev
+
+        while second:
+            temp1 = first.next
+            temp2 = second.next
+            first.next = second
+            second.next = temp1
+            first = temp1
+            second = temp2
             
         
         
